@@ -1,13 +1,13 @@
 #!/bin/bash
 set -e
 
-# Map MYSQL_URL to DATABASE_URL if DATABASE_URL is not set (common on Railway)
+# I-map ang MYSQL_URL sa DATABASE_URL kung ang DATABASE_URL ay hindi naka-set (common sa Railway)
 if [ -z "$DATABASE_URL" ] && [ -n "$MYSQL_URL" ]; then
     export DATABASE_URL="$MYSQL_URL"
     echo "Exported DATABASE_URL from MYSQL_URL"
 fi
 
-# Run Symfony Doctrine migrations cleanly in production
+# Pagsagana ng Symfony Doctrine migrations ng malinis sa production
 echo "Running database migrations..."
 php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
 
